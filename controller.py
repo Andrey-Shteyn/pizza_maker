@@ -1,4 +1,4 @@
-from random import choice
+om import choice
 
 import model
 import view
@@ -28,8 +28,6 @@ def handle_make_pizza():
     else:
         view.show_error(res)
 
-#дианов +
-
 def handle_show_status():
     current_state = model.get_status()
     view.show_status(current_state)
@@ -47,12 +45,21 @@ def run_robot():
         if choice == "1":
             handle_make_pizza()
         elif choice == "2":
-            handle_show_status()
-        elif choice == "3":
-            handle_restock()
+            while True:
+                password = input('Введите пароль:\n')
+                if password == '1':
+                    print('Здравствыйте, администратор\n'
+                          '1.Посмотреть статус и запасы\n'
+                          '2.Пополнить запасы')
+                    admin_choice = input('Ваш выбор:\n')
+                    if admin_choice == '1':
+                        handle_show_status()
+                    elif password == '2':
+                        handle_restock()
+                    break
+                else:print('!!!Неверный пароль!!!')
         elif choice == "0":
             view.show_message("Выключение системы")
             break
-
         else:
             view.show_error("Неизвестная команда")
