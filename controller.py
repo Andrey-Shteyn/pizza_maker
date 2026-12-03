@@ -1,4 +1,4 @@
-om import choice
+random import choice
 
 import model
 import view
