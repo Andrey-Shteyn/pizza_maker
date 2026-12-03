@@ -1,6 +1,3 @@
-
-
-
 def decor_func(input_func):
     def outer_func():
         print(25*"*")
@@ -15,15 +12,14 @@ def show_welcome():
 def show_menu():
     print("Выберите действие: \n"
           "1. Сделать новую пиццу \n"
-          "2. Посмотреть статус и запасы робота\n"
-          "3. Пополнить запасы робота\n"
+          "2. Открыть админ-панель\n"
           "0. Выключить робота")
-
+show_menu()
 @decor_func
 def show_status(state):
     print('Текущий статус робота \n'
-          f'Состояние - {state['status']}\n'
-          f'Температура печи {state['temperature']}oC\n'
+          f'Состояние - {state["status"]}\n'
+          f'Температура печи {state["temperature"]}oC\n'
           f'Выполнено заказов {state["orders_completed"]}\n'
           f'Остатки ингредиентов :\n')
     for item, count in state["ingredients"].items():
@@ -35,7 +31,7 @@ def ask_menu_choice():
 
 
 def ask_toppings(available_toppings):
-    print(f'Доступные топпинги - {', ' .join(available_toppings)}\n'
+    print(f'Доступные топпинги - {", ".join(available_toppings)}\n'
           f'Введите нужные ингредиенты через запятую или нажмите enter для пропуска')
     raw_input = input("> ").strip().lower()
 
