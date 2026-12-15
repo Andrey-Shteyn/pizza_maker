@@ -1,3 +1,4 @@
 import controller
+import asyncio
 
-controller.run_robot()
+asyncio.run(controller.run_robot())
