@@ -1,4 +1,8 @@
-import controller
 import asyncio
+import controller
 
-asyncio.run(controller.run_robot())
+if __name__ == "__main__":
+    try:
+        asyncio.run(controller.run_robot())
+    except KeyboardInterrupt:
+        print("\nСистема остановлена.")
